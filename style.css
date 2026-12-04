@@ -1,0 +1,338 @@
+/* Design tokens: colors and sizes used across the page */
+:root {
+  --bg: #eef3f7;
+  --ink: #17242f;
+  --muted: #5d6f7d;
+  --card: #ffffff;
+  --line: #d3dde5;
+  --accent: #1c6e9c;
+  --accent-ink: #ffffff;
+  --danger-bg: #fdecea;
+  --danger-ink: #8c2118;
+  --warn-bg: #fff4d6;
+  --warn-ink: #6b4a00;
+  --info-bg: #e3f1f9;
+  --info-ink: #0f4a6b;
+  --radius: 14px;
+}
+
+/* Make sizes include padding and border so nothing overflows sideways */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Page base: font, colors and no horizontal scroll */
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* Centered column that holds all sections */
+.app {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* Page title */
+.title {
+  margin: 0 0 20px;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+/* Search form: input and button on one row */
+.search-form {
+  display: flex;
+  gap: 8px;
+}
+
+/* Text box of the search form */
+.search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+}
+
+/* Visible keyboard focus for inputs and buttons */
+.search-input:focus-visible,
+.btn:focus-visible,
+.result-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Shared button style */
+.btn {
+  padding: 12px 20px;
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+/* Main action button */
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Disabled button while a request is running */
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Secondary small button (unit switch, recent cities) */
+.btn-ghost {
+  padding: 6px 14px;
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--accent);
+  font-size: 0.9rem;
+}
+
+/* Row that holds the unit switch */
+.toolbar {
+  margin: 12px 0 0;
+}
+
+/* Row of recent city buttons */
+.recent {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Message box shared by errors, warnings and notices */
+.message {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--info-bg);
+  color: var(--info-ink);
+}
+
+/* Error message variant */
+.message.error {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+}
+
+/* Warning message variant (old data) */
+.message.warn {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+
+/* List of cities the user can choose from */
+.results {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+/* One clickable result row */
+.result-btn {
+  width: 100%;
+  padding: 12px 16px;
+  font: inherit;
+  text-align: right;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+/* Hover state of a result row */
+.result-btn:hover {
+  border-color: var(--accent);
+}
+
+/* Secondary text inside a result row */
+.result-sub {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Current weather card, default look is the daytime one */
+.current-card {
+  margin-top: 20px;
+  padding: 24px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #8fd0f2 0%, #e9f6ff 100%);
+  color: #10303f;
+}
+
+/* Night look: the only thing JavaScript does is add or remove this class */
+.current-card.night {
+  background: linear-gradient(160deg, #101b33 0%, #2c3e6b 100%);
+  color: #eaf0ff;
+}
+
+/* City name line of the current card */
+.current-place {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+/* Row with the big temperature and the weather icon */
+.current-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 8px 0;
+}
+
+/* Weather icon of the main card */
+.current-icon {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+/* Big temperature number */
+.current-temp {
+  font-size: 3.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+/* Persian description of the weather */
+.current-desc {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* Grid of small facts: feels like, humidity, wind */
+.current-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* One fact box */
+.fact {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Fact boxes on the night card need a darker tint */
+.current-card.night .fact {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Small label above a fact value */
+.fact-label {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* Fact value */
+.fact-value {
+  font-weight: 700;
+}
+
+/* Note about cache or old data */
+.current-note {
+  margin: 16px 0 0;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+/* Keep numbers with a minus sign readable inside right to left text */
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* Seven day forecast: seven columns on wide screens */
+.forecast {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* One day card */
+.day-card {
+  padding: 14px 8px;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* Day name */
+.day-name {
+  font-weight: 700;
+}
+
+/* Icon of a day card */
+.day-icon {
+  font-size: 2rem;
+  line-height: 1.4;
+}
+
+/* Persian description of a day card */
+.day-desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Max and min temperature lines */
+.day-temps {
+  margin: 6px 0;
+  font-weight: 600;
+}
+
+/* Min temperature is less prominent */
+.day-min {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* Rain probability line */
+.day-rain {
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+/* Narrow screens: stack the cards and the facts vertically, no horizontal scroll */
+@media (max-width: 600px) {
+  .forecast {
+    grid-template-columns: 1fr;
+  }
+
+  .current-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .current-temp {
+    font-size: 3rem;
+  }
+}

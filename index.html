@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>هوای شهر من</title>
+
+  <!-- Persian font from Google Fonts (allowed by the project text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1 class="title">هوای شهر من</h1>
+
+    <!-- Section 1: search form (the page never reloads, see script.js) -->
+    <form id="search-form" class="search-form" novalidate>
+      <input id="city-input" class="search-input" type="text"
+             placeholder="نام شهر، مثلاً تبریز یا Tabriz"
+             autocomplete="off" aria-label="نام شهر">
+      <button id="search-btn" class="btn btn-primary" type="submit">جستجو</button>
+    </form>
+
+    <!-- Bonus: unit switch and recent cities -->
+    <div class="toolbar">
+      <button id="unit-btn" class="btn btn-ghost" type="button"></button>
+    </div>
+    <div id="recent" class="recent" hidden></div>
+
+    <!-- Message area: all errors and notices appear here (no alert) -->
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+    <!-- Section 2: list of matching cities when there is more than one -->
+    <ul id="results" class="results" hidden></ul>
+
+    <!-- Section 3: current weather card -->
+    <section id="current" class="current-card" hidden></section>
+
+    <!-- Section 4: seven day forecast -->
+    <section id="forecast" class="forecast" hidden></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
